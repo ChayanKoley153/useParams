@@ -15,14 +15,14 @@ const UserDetails = () => {
 
     return (
         <>
-        <div>
+            <div style={{ margin: "20px"}}>
             <h2>User Details</h2>
             <p><strong>Name:</strong> {user?.name}</p>
             <p><strong>Email:</strong> {user?.email}</p>
             <p><strong>Phone:</strong> {user?.phone}</p>
             <p><strong>Website:</strong> {user?.website}</p>
             <Link to={"/"}>
-                <button>Home Page</button>
+                <button>Back</button>
             </Link>
         </div>
         </>
