@@ -1,27 +1,44 @@
-import axios from 'axios';
-import React, { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
-import useFetch from './fetchApi/usefetch';
+import React from "react";
+import { Link } from "react-router-dom";
+import useFetch from "./fetchApi/usefetch";
+import { endPoints } from "../api/endPoints";
 
 const Home = () => {
-    const { id } = useParams();
+    const { data: users, loading, error } = useFetch(endPoints.USERS);
 
-    const { data:user, loading, error } = useFetch(
-        `https://jsonplaceholder.typicode.com/users/${id}`
-    );
-
-    if (loading) return <h2>Loading...</h2>;
-    if (error) return <h2>{error}</h2>;
+    if (loading) return <h2 className="text-center mt-5">Loading...</h2>;
+    if (error) return <h2 className="text-center text-danger">{error}</h2>;
 
     return (
-        <div>
-            <h2>User Details:</h2>
-            <p><strong>Name:</strong> {user?.name}</p>
-            <p><strong>Email:</strong> {user?.email}</p>
-            <p><strong>Phone:</strong> {user?.phone}</p>
-            <p><strong>Website:</strong> {user?.website}</p>
+        <div className="container mt-4">
+            <h2 className="text-center mb-4">All Users</h2>
+
+            <table className="table table-bordered table-hover table-striped">
+                <thead className="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {users.map((user) => (
+                        <tr key={user.id}>
+                            <td>{user.id}</td>
+                            <td>{user.name}</td>
+                            <td>
+                                <Link to={`/user/${user.id}`}>
+                                    <button className="btn btn-primary btn-sm">
+                                        View Details
+                                    </button>
+                                </Link>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
         </div>
-    )
-}
+    );
+};
 
 export default Home;

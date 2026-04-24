@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
+import axiosInstance from "../../api/axios";
+
 
 const useFetch = (url) => {
     const [data, setData] = useState(null);
@@ -14,12 +15,11 @@ const useFetch = (url) => {
                 setLoading(true);
                 setError(null);
 
-                const res = await axios.get(url);
+                const res = await axiosInstance.get(url);
                 setData(res.data);
 
             } catch (err) {
-                console.log(err);
-                setError("User not found");
+                setError("Something went wrong");
             } finally {
                 setLoading(false);
             }
